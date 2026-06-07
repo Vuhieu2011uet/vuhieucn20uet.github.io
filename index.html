@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vũ Trung Hiếu — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --bg2: #111111;
+      --bg3: #161616;
+      --emerald: #00D9A0;
+      --blue: #4DA6FF;
+      --white: #F0F0F0;
+      --muted: #888888;
+      --border: rgba(0,217,160,0.18);
+      --glow: 0 0 18px rgba(0,217,160,0.35);
+      --glow-blue: 0 0 18px rgba(77,166,255,0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCANLINE OVERLAY ─────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ─── PARTICLES CANVAS ─────────────────────────── */
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* ─── NAV ──────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--emerald);
+      text-shadow: var(--glow);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--emerald); }
+
+    /* ─── SECTIONS WRAPPER ─────────────────────────── */
+    main { position: relative; z-index: 1; }
+
+    section { padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 8vw, 8rem); }
+
+    /* ─── HERO ─────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding-top: 100px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald);
+      letter-spacing: 0.1em;
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.9rem;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--emerald);
+      border-radius: 50%;
+      box-shadow: var(--glow);
+      animation: blink 1.5s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title span { color: var(--emerald); text-shadow: var(--glow); }
+
+    .hero-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--blue);
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+      text-shadow: var(--glow-blue);
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 400;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-meta a { color: var(--emerald); text-decoration: none; }
+    .hero-meta a:hover { text-shadow: var(--glow); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--emerald);
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover {
+      box-shadow: var(--glow);
+      transform: translateY(-2px);
+    }
+
+    /* HERO STATS */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--emerald);
+      text-shadow: var(--glow);
+      display: block;
+    }
+    .stat-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* HERO VISUAL */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .avatar-frame {
+      width: 260px;
+      height: 260px;
+      position: relative;
+    }
+    .avatar-frame::before, .avatar-frame::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, var(--emerald), transparent 50%, var(--blue));
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+      animation: rotate-border 4s linear infinite;
+    }
+    .avatar-frame::after {
+      animation-direction: reverse;
+      animation-duration: 6s;
+      background: linear-gradient(135deg, var(--blue), transparent 50%, var(--emerald));
+    }
+    .avatar-inner {
+      position: absolute;
+      inset: 3px;
+      background: var(--bg3);
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .avatar-placeholder {
+      font-family: 'Outfit', sans-serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--emerald);
+      text-shadow: var(--glow);
+    }
+    @keyframes rotate-border {
+      0% { opacity: 1; }
+      50% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    /* ─── SECTION HEADINGS ─────────────────────────── */
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .section-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--emerald), var(--blue));
+      margin-bottom: 3rem;
+      box-shadow: var(--glow);
+    }
+
+    /* ─── ABOUT ────────────────────────────────────── */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+    .about-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .about-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--emerald);
+      letter-spacing: 0.06em;
+      margin-bottom: 1.5rem;
+    }
+    .about-info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .info-item {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .info-item span { color: var(--white); font-weight: 500; }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--emerald);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.85rem;
+      letter-spacing: 0.03em;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+      background: rgba(0,217,160,0.05);
+    }
+
+    .about-desc { color: var(--muted); margin-bottom: 2rem; line-height: 1.85; font-size: 0.95rem; font-weight: 400; }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .highlight-box {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+    .highlight-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .highlight-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .highlight-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── WORKS ────────────────────────────────────── */
+    #works { background: var(--bg); }
+    .works-note {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      border-left: 2px solid var(--emerald);
+      padding-left: 1rem;
+    }
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+    .work-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+      cursor: pointer;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .work-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--emerald), var(--blue));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .work-card:hover::before { transform: scaleX(1); }
+    .work-card:hover {
+      border-color: var(--emerald);
+      box-shadow: var(--glow);
+      transform: translateY(-4px);
+    }
+    .work-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--emerald);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+    }
+    .work-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+    .work-desc { font-size: 0.88rem; font-weight: 400; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.7; }
+    .work-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .work-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--blue);
+      border: 1px solid rgba(77,166,255,0.25);
+      padding: 0.25rem 0.7rem;
+    }
+    .work-cta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── PANEL OVERLAY ────────────────────────────── */
+    .panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .panel-overlay.open { opacity: 1; pointer-events: all; }
+
+    .panel {
+      width: min(680px, 100vw);
+      background: var(--bg2);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .panel-overlay.open .panel { transform: translateX(0); }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg3);
+      flex-shrink: 0;
+    }
+    .panel-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    .panel-close {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 36px; height: 36px;
+      cursor: pointer;
+      font-size: 1rem;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      transition: color 0.2s, border-color 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .panel-close:hover { color: var(--emerald); border-color: var(--emerald); }
+
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--emerald) var(--bg3);
+    }
+    .panel-section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--emerald);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .panel-section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .panel-line {
+      width: 40px; height: 1px;
+      background: var(--emerald);
+      margin-bottom: 2rem;
+    }
+    .panel-content { color: var(--muted); font-size: 0.92rem; line-height: 1.85; }
+    .panel-content h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin: 1.5rem 0 0.5rem;
+    }
+    .panel-content p { margin-bottom: 1rem; }
+    .panel-content ul { padding-left: 1.2rem; margin-bottom: 1rem; }
+    .panel-content li { margin-bottom: 0.4rem; }
+
+    /* ─── PANEL NEW LAYOUT ─────────────────────────── */
+    .panel-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .panel-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+    .panel-steps-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .panel-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .panel-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: rgba(0,217,160,0.12);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    .step-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--white);
+      line-height: 1.65;
+      padding-top: 0.2rem;
+    }
+    .step-text strong { color: var(--white); }
+
+    /* Detail blocks (bước chi tiết) */
+    .panel-detail-block {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--emerald);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1rem;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    }
+    .detail-step-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .detail-step-body {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .detail-step-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--emerald);
+      background: rgba(0,217,160,0.08);
+      padding: 0.1rem 0.4rem;
+      border-radius: 2px;
+    }
+    .detail-step-body ul {
+      margin: 0.4rem 0 0 1rem;
+      padding: 0;
+    }
+    .detail-step-body li { margin-bottom: 0.3rem; }
+
+    /* Table in panel */
+    .panel-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      font-size: 0.82rem;
+    }
+    .panel-table th {
+      background: rgba(0,217,160,0.1);
+      color: var(--emerald);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-table td {
+      padding: 0.55rem 0.8rem;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(0,217,160,0.06);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .panel-table tr:last-child td { border-bottom: none; }
+    .panel-table td strong { color: var(--white); }
+
+    .panel-note {
+      background: rgba(0,217,160,0.05);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      padding: 0.9rem 1.2rem;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+    .panel-note strong { color: var(--white); }
+
+    .panel-footer {
+      padding: 1.25rem 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--bg);
+      background: var(--emerald);
+      padding: 0.65rem 1.4rem;
+      text-decoration: none;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      cursor: pointer;
+      border: none;
+      transition: box-shadow 0.2s;
+    }
+    .btn-download:hover { box-shadow: var(--glow); }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: transparent;
+      padding: 0.65rem 1.4rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-back:hover { color: var(--white); border-color: var(--muted); }
+
+    /* ─── REFLECTION ───────────────────────────────── */
+    #reflection { background: var(--bg2); }
+    .reflection-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .rstat {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: center;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+    .rstat-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--blue);
+      text-shadow: var(--glow-blue);
+    }
+    .rstat-label { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.4rem; }
+
+    .reflection-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .ref-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    }
+    .ref-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .ref-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--emerald);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+    .ref-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .ref-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+
+    .quote-block {
+      border-left: 3px solid var(--emerald);
+      padding: 2rem;
+      background: var(--bg3);
+      margin: 2rem 0;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+    }
+    .quote-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.85;
+      margin-bottom: 0.75rem;
+    }
+    .quote-author { font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 500; color: var(--emerald); }
+
+    .tools-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+    .tool-chip {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      border: 1px solid rgba(136,136,136,0.25);
+      padding: 0.35rem 0.85rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tool-chip:hover { color: var(--emerald); border-color: var(--border); }
+
+    /* ─── CONTACT ──────────────────────────────────── */
+    #contact { background: var(--bg); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--emerald);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .form-input, .form-textarea {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 400;
+      padding: 0.8rem 1rem;
+      outline: none;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--emerald); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      background: var(--bg3);
+    }
+    .contact-link:hover { color: var(--emerald); border-color: var(--emerald); }
+    .contact-link-icon { font-size: 1.2rem; }
+    .contact-link-label { font-size: 0.7rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-link-val { color: var(--white); font-weight: 500; }
+
+    /* ─── FOOTER ───────────────────────────────────── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 2rem clamp(1.5rem, 8vw, 8rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-brand {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--emerald);
+    }
+    .footer-copy {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .footer-top {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .footer-top:hover { color: var(--emerald); border-color: var(--emerald); }
+
+    /* ─── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-stats { grid-template-columns: repeat(3, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .reflection-stats { grid-template-columns: repeat(2, 1fr); }
+      .reflection-cards { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .about-highlights { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .works-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    /* ─── ANIMATIONS ───────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* typing cursor */
+    .typing-cursor::after {
+      content: '|';
+      color: var(--emerald);
+      animation: blink 0.8s infinite;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">VTH</a>
+  <div class="nav-links">
+    <a href="#about">Giới thiệu</a>
+    <a href="#works">Bài làm</a>
+    <a href="#reflection">Tổng kết</a>
+    <a href="#contact">Liên hệ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="hero-badge">Portfolio học tập · 2026</div>
+    <h1 class="hero-title">Vũ Trung<br><span>Hiếu</span></h1>
+    <p class="hero-sub">Sinh viên năm nhất · Khoa học Dữ liệu</p>
+    <p class="hero-desc">
+      Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo.<br>
+      Portfolio này ghi lại hành trình thực hành các kỹ năng số — từ quản lý tệp đến sử dụng AI có trách nhiệm.
+    </p>
+    <div class="hero-meta">
+      <span>MSSV · 25024107</span>
+      <span>·</span>
+      <span>6 bài thành phần</span>
+      <span>·</span>
+      <a href="https://github.com" target="_blank">GitHub ↗</a>
+    </div>
+    <a href="#works" class="btn-primary">Xem bài làm ↓</a>
+  </div>
+  <div>
+    <div class="hero-visual" style="margin-bottom:2rem">
+      <div class="avatar-frame">
+        <div class="avatar-inner">
+          <!-- Thay src="#" bằng đường dẫn ảnh của bạn -->
+          <div class="avatar-placeholder">VTH</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num" data-count="6">0</span>
+        <span class="stat-label">Bài tập</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-count="10">0</span>
+        <span class="stat-label">Điểm tối đa</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-count="3">0</span>
+        <span class="stat-label">Bước thực hiện</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// 01 · About</div>
+  <h2 class="section-title">Giới thiệu</h2>
+  <div class="section-line"></div>
+  <div class="about-grid fade-up">
+    <div class="about-card">
+      <div class="about-name">Vũ Trung Hiếu</div>
+      <div class="about-tag">MSSV · 25024107 · K70</div>
+      <div class="about-info-row">
+        <div class="info-item">Ngành: <span>Khoa học Dữ liệu</span></div>
+        <div class="info-item">Trường: <span>Đại học Công nghệ - ĐHQGHN </span></div>
+        <div class="info-item">Năm học: <span>Năm 1 · 2025–2026</span></div>
+        <div class="info-item">Email: <span>vutrunghieu664@gmail.com</span></div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Khoa học Dữ liệu</span>
+        <span class="skill-tag">Prompt Engineering</span>
+        <span class="skill-tag">Google Workspace</span>
+        <span class="skill-tag">AI Tools</span>
+        <span class="skill-tag">Tìm kiếm học thuật</span>
+      </div>
+    </div>
+    <div>
+      <p class="about-desc">
+        <!-- Thay nội dung này bằng bio của bạn -->
+        Sinh viên năm nhất ngành Khoa học Dữ liệu, đam mê khám phá thế giới dữ liệu và trí tuệ nhân tạo. Portfolio này là tập hợp các bài tập thực hành từ môn "Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo" — nơi tôi học cách làm việc hiệu quả trong môi trường số hiện đại.
+      </p>
+      <p class="about-desc">
+        <!-- Thêm mục tiêu học tập của bạn -->
+        Mục tiêu của tôi là xây dựng nền tảng kỹ năng số vững chắc, từng bước tiếp cận các bài toán dữ liệu thực tế và phát triển tư duy sử dụng AI có trách nhiệm.
+      </p>
+      <div class="about-highlights">
+        <div class="highlight-box">
+          <div class="highlight-icon">📁</div>
+          <div class="highlight-title">Bài 1–2</div>
+          <div class="highlight-desc">Kỹ năng số nền tảng: quản lý tệp, tìm kiếm thông tin.</div>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-icon">🤖</div>
+          <div class="highlight-title">Bài 3–5</div>
+          <div class="highlight-desc">Viết Prompt, hợp tác nhóm và sáng tạo nội dung với AI.</div>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-icon">⚖️</div>
+          <div class="highlight-title">Bài 6</div>
+          <div class="highlight-desc">Sử dụng AI có trách nhiệm trong học tập và nghiên cứu.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="section-label">// 02 · Works</div>
+  <h2 class="section-title">Bài làm</h2>
+  <div class="section-line"></div>
+  <p class="works-note">Nhấn vào bài để đọc toàn bộ nội dung &amp; xem minh chứng</p>
+
+  <div class="works-grid">
+    <!-- BÀI 1 -->
+    <div class="work-card fade-up" onclick="openPanel(0)">
+      <div class="work-num">// BÀI 01 · Mục 1.4</div>
+      <div class="work-title">Thao tác cơ bản với tệp tin và thư mục</div>
+      <div class="work-desc">Trình bày cấu trúc thư mục tối ưu và quy tắc đặt tên tệp đã thiết lập, kèm ảnh chụp minh họa.</div>
+      <div class="work-footer">
+        <span class="work-tag">Bài tập 1</span>
+        <span class="work-cta">Xem chi tiết →</span>
+      </div>
+    </div>
+    <!-- BÀI 2 -->
+    <div class="work-card fade-up" onclick="openPanel(1)">
+      <div class="work-num">// BÀI 02 · Mục 2.4</div>
+      <div class="work-title">Tìm kiếm và đánh giá thông tin học thuật</div>
+      <div class="work-desc">Trình bày kết quả tìm kiếm học thuật bằng các toán tử nâng cao và bảng đánh giá nguồn tin đã thực hiện.</div>
+      <div class="work-footer">
+        <span class="work-tag">Bài tập 2</span>
+        <span class="work-cta">Xem chi tiết →</span>
+      </div>
+    </div>
+    <!-- BÀI 3 -->
+    <div class="work-card fade-up" onclick="openPanel(2)">
+      <div class="work-num">// BÀI 03 · Mục 3.4</div>
+      <div class="work-title">Viết Prompt hiệu quả cho các tác vụ học tập</div>
+      <div class="work-desc">Trình bày sự so sánh giữa Prompt ban đầu và Prompt cải tiến cùng kết quả đầu ra từ AI.</div>
+      <div class="work-footer">
+        <span class="work-tag">Bài tập 2</span>
+        <span class="work-cta">Xem chi tiết →</span>
+      </div>
+    </div>
+    <!-- BÀI 4 -->
+    <div class="work-card fade-up" onclick="openPanel(3)">
+      <div class="work-num">// BÀI 04 · Mục 4.4</div>
+      <div class="work-title">Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</div>
+      <div class="work-desc">Trình bày minh chứng về việc sử dụng công cụ quản lý dự án nhóm và cách thức phối hợp trực tuyến.</div>
+      <div class="work-footer">
+        <span class="work-tag">Bài tập 3</span>
+        <span class="work-cta">Xem chi tiết →</span>
+      </div>
+    </div>
+    <!-- BÀI 5 -->
+    <div class="work-card fade-up" onclick="openPanel(4)">
+      <div class="work-num">// BÀI 05 · Mục 5.4</div>
+      <div class="work-title">Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</div>
+      <div class="work-desc">Trình bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ bởi AI.</div>
+      <div class="work-footer">
+        <span class="work-tag">Bài tập 2</span>
+        <span class="work-cta">Xem chi tiết →</span>
+      </div>
+    </div>
+    <!-- BÀI 6 -->
+    <div class="work-card fade-up" onclick="openPanel(5)">
+      <div class="work-num">// BÀI 06 · Mục 6.4</div>
+      <div class="work-title">Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</div>
+      <div class="work-desc">Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu đã thực hiện.</div>
+      <div class="work-footer">
+        <span class="work-tag">Bài tập 4</span>
+        <span class="work-cta">Xem chi tiết →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection">
+  <div class="section-label">// 03 · Reflection</div>
+  <h2 class="section-title">Tổng kết</h2>
+  <div class="section-line"></div>
+  <p style="color:var(--muted);margin-bottom:2rem;font-size:0.85rem;">6 bài tập — 6 góc nhìn mới về công nghệ số và trí tuệ nhân tạo</p>
+
+  <div class="reflection-stats fade-up">
+    <div class="rstat">
+      <div class="rstat-num" data-count="6">0</div>
+      <div class="rstat-label">Bài tập hoàn thành</div>
+    </div>
+    <div class="rstat">
+      <div class="rstat-num" data-count="5">0</div>
+      <div class="rstat-label">Công cụ AI áp dụng</div>
+    </div>
+    <div class="rstat">
+      <div class="rstat-num" data-count="0">0</div>
+      <div class="rstat-label">Trang tài liệu</div>
+    </div>
+    <div class="rstat">
+      <div class="rstat-num" data-count="1">0</div>
+      <div class="rstat-label">Bộ nguyên tắc AI</div>
+    </div>
+  </div>
+
+  <div class="reflection-cards fade-up">
+    <div class="ref-card">
+      <div class="ref-icon">🗂️</div>
+      <div class="ref-num">// 01</div>
+      <div class="ref-title">Kỹ năng số nền tảng</div>
+      <div class="ref-desc">
+        <!-- Thay nội dung tổng kết bài 1-2 -->
+        Từ việc tạo cây thư mục đến tổ chức dữ liệu cá nhân — những thao tác tưởng đơn giản nhưng xây nên nền móng làm việc số hiệu quả. Áp dụng ngay vào tổ chức tài liệu học tập và dự án nhóm.
+      </div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-icon">💬</div>
+      <div class="ref-num">// 02</div>
+      <div class="ref-title">Nghệ thuật giao tiếp với AI</div>
+      <div class="ref-desc">
+        <!-- Thay nội dung tổng kết bài 3 -->
+        Prompt engineering không phải kỹ thuật — đó là tư duy. Học cách đặt câu hỏi đúng, cung cấp ngữ cảnh, phân rã vấn đề: một prompt được thiết kế tốt cho kết quả vượt xa một prompt tùy tiện.
+      </div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-icon">🤝</div>
+      <div class="ref-num">// 03</div>
+      <div class="ref-title">Hợp tác và sáng tạo số</div>
+      <div class="ref-desc">
+        <!-- Thay nội dung tổng kết bài 4-5 -->
+        Công cụ hợp tác trực tuyến, AI tạo sinh — không phải ứng dụng, mà là ngôn ngữ chung của teamwork hiện đại. Kết hợp quy trình quản lý dự án với AI để ra nội dung nhanh và chất hơn.
+      </div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-icon">⚖️</div>
+      <div class="ref-num">// 04</div>
+      <div class="ref-title">AI có trách nhiệm</div>
+      <div class="ref-desc">
+        <!-- Thay nội dung tổng kết bài 6 -->
+        Bài học quan trọng nhất: AI là công cụ mạnh nhưng cần con người kiểm soát. Tư duy trước — kiểm chứng — khai báo — viết bằng giọng riêng. Đây là bộ nguyên tắc tôi giữ lâu dài.
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-block fade-up">
+    <div class="quote-text">
+      <!-- Thay câu quote của bạn -->
+      "AI is not going to replace managers, but managers who use AI will replace those who don't"<br>
+"AI sẽ không thay thế người quản lý, nhưng người dùng AI sẽ thay thế người không dùng."<br>
+<span style="font-size:0.85em;opacity:0.7">— Rob Thomas</span>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:2rem">Công cụ &amp; kỹ năng trong học kỳ này</div>
+  <div class="tools-row fade-up">
+    <span class="tool-chip">Windows File Explorer</span>
+    <span class="tool-chip">Prompt Engineering</span>
+    <span class="tool-chip">Claude AI</span>
+    <span class="tool-chip">Google Scholar</span>
+    <span class="tool-chip">Google Workspace</span>
+    <span class="tool-chip">Trello</span>
+    <span class="tool-chip">Canva AI</span>
+    <span class="tool-chip">AI Ethics</span>
+    <span class="tool-chip">Tư duy phản biện</span>
+    <span class="tool-chip">Tìm kiếm học thuật</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// 04 · Contact</div>
+  <h2 class="section-title">Liên hệ</h2>
+  <div class="section-line"></div>
+  <div class="contact-grid fade-up">
+    <form class="contact-form" onsubmit="return false;">
+      <div class="form-group">
+        <label class="form-label">Họ tên</label>
+        <input class="form-input" type="text" placeholder="Nhập họ tên của bạn" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="email@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Lời nhắn</label>
+        <textarea class="form-textarea" placeholder="Nhập lời nhắn..."></textarea>
+      </div>
+      <button type="submit" class="btn-download" style="align-self:flex-start">Gửi tin nhắn →</button>
+    </form>
+    <div class="contact-info">
+      <a class="contact-link" href="mailto:vutrunghieu664@gmail.com">
+        <span class="contact-link-icon">✉️</span>
+        <span>
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-val">vutrunghieu664@gmail.com</span>
+        </span>
+      </a>
+      <a class="contact-link" href="https://github.com" target="_blank">
+        <span class="contact-link-icon">🐙</span>
+        <span>
+          <span class="contact-link-label">GitHub</span>
+          <!-- Thay username GitHub của bạn -->
+          <span class="contact-link-val">github.com/Vuhieu2011uet</span>
+        </span>
+      </a>
+      <a class="contact-link" href="#" target="_blank">
+        <span class="contact-link-icon">🔗</span>
+        <span>
+          <span class="contact-link-label">Portfolio URL</span>
+          <span class="contact-link-val">vuhieucn20uet.github.io</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">VTH</span>
+  <span class="footer-copy">© 2026 · Vũ Trung Hiếu · MSSV 25024107</span>
+  <a href="#" class="footer-top">↑ Đầu trang</a>
+</footer>
+
+<!-- PANEL OVERLAY -->
+<div class="panel-overlay" id="panelOverlay" onclick="closePanel(event)">
+  <div class="panel" id="panel">
+    <div class="panel-header">
+      <div class="panel-title" id="panelTitle">Bài 01</div>
+      <button class="panel-close" onclick="closePanelDirect()">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="panel-section-label" id="panelLabel"></div>
+      <div class="panel-section-title" id="panelSectionTitle"></div>
+      <div class="panel-line"></div>
+      <div class="panel-desc" id="panelDesc"></div>
+      <hr class="panel-divider">
+      <div class="panel-steps-label">Nội dung thực hiện</div>
+      <div class="panel-steps" id="panelSteps"></div>
+      <div id="panelDetails"></div>
+    </div>
+    <div class="panel-footer">
+      <button class="btn-back" onclick="closePanelDirect()">← Quay lại</button>
+      <a class="btn-download" id="panelDownload" href="#">⬇ Tải file Word</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── DATA ── */
+const works = [
+  {
+    num: '// BÀI 01 · Mục 1.4',
+    title: 'Thao tác cơ bản với tệp tin và thư mục',
+    tag: 'Bài tập 1 mục 1.4',
+    desc: 'Thực hành tạo thư mục, đặt tên tệp theo quy tắc, sao chép, di chuyển, xóa và khôi phục tệp trong Recycle Bin trên Windows.',
+    steps: [
+      'Tạo cây thư mục <strong>ThucHanh_tensinhvien</strong> và thư mục con <strong>TaiLieu</strong> trên ổ đĩa D',
+      'Áp dụng quy tắc đặt tên nhất quán: <strong>GhiChuQuanTrong.txt</strong>, <strong>DiChuyen.txt</strong>...',
+      'Thực hành copy, cut, paste, rename, delete và restore từ Recycle Bin',
+      'Minh chứng bằng 12 bước thao tác chi tiết từng bước'
+    ],
+    details: [
+      { title: 'Bước 1: Mở File Explorer', body: 'Nhấn tổ hợp phím <code>Windows + E</code> hoặc nhấp vào biểu tượng thư mục màu vàng trên thanh tác vụ.' },
+      { title: 'Bước 2: Truy cập ổ đĩa D', body: 'Ở cột bên trái, nhấp vào <strong>This PC</strong>, sau đó nhấp đúp để vào ổ D.' },
+      { title: 'Bước 3: Tạo thư mục gốc', body: 'Nhấp chuột phải vào khoảng trống → <strong>New → Folder</strong> hoặc nhấn <code>Ctrl+Shift+N</code>. Đặt tên là <code>ThucHanh_tensinhvien</code>.' },
+      { title: 'Bước 4–6: Tạo & đổi tên tệp', body: 'Vào thư mục vừa tạo → nhấp chuột phải → <strong>New → Text Document</strong> → đặt tên <code>GhiChu.txt</code>. Đổi tên thành <code>GhiChuQuanTrong.txt</code> bằng cách nhấp chuột phải → <strong>Rename</strong>.' },
+      { title: 'Bước 7: Tạo thư mục con TaiLieu', body: 'Trong thư mục gốc, nhấp chuột phải → <strong>New → Folder</strong> → đặt tên <code>TaiLieu</code>.' },
+      { title: 'Bước 8: Copy & Paste', body: 'Nhấp chuột phải vào <code>GhiChuQuanTrong.txt</code> → <strong>Copy</strong> (<code>Ctrl+C</code>). Vào thư mục <code>TaiLieu</code> → <strong>Paste</strong> (<code>Ctrl+V</code>). Bản gốc vẫn còn, bản sao nằm trong TaiLieu.' },
+      { title: 'Bước 9: Cut & Paste (Di chuyển)', body: 'Tạo tệp mới tên <code>DiChuyen.txt</code>. Nhấp chuột phải → <strong>Cut</strong> (<code>Ctrl+X</code>) → vào TaiLieu → <strong>Paste</strong>. Tệp gốc biến mất khỏi vị trí cũ.' },
+      { title: 'Bước 10–12: Xóa & Khôi phục', body: 'Xóa <code>GhiChuQuanTrong.txt</code> → tệp vào Recycle Bin. Xóa vĩnh viễn <code>DiChuyen.txt</code> bằng <code>Shift+Delete</code>. Khôi phục tệp từ Recycle Bin: nhấp chuột phải → <strong>Restore</strong>.' }
+    ],
+    wordFile: 'baitap1_muc14_v2.docx'
+  },
+  {
+    num: '// BÀI 02 · Mục 2.4',
+    title: 'Tìm kiếm và đánh giá thông tin học thuật',
+    tag: 'Bài tập 2 mục 2.4',
+    desc: 'Báo cáo tìm kiếm và đánh giá thông tin khoa học về chủ đề <strong>Tối ưu thuật toán hồi quy logistic trong Học Máy</strong>. Sử dụng các toán tử nâng cao trên Google Scholar, arXiv, PubMed Central và đánh giá độ tin cậy nguồn theo 5 tiêu chí.',
+    steps: [
+      'Lựa chọn chủ đề: tối ưu hóa Logistic Regression — tăng tốc, giảm overfitting, tiết kiệm tài nguyên',
+      'Tìm kiếm trên Google Scholar, arXiv, PubMed Central với toán tử nâng cao',
+      'Thu thập 11 nguồn tài liệu: bài báo hội nghị, tạp chí khoa học, sách chuyên khảo, nguồn mở',
+      'Đánh giá độ tin cậy theo 5 tiêu chí: Tác giả (A), Cơ quan (P), Phương pháp (M), Trích dẫn (C), Cập nhật (U)',
+      'Kết luận và bài học về chiến lược tìm kiếm học thuật hiệu quả'
+    ],
+    details: [
+      { title: 'Lý do chọn chủ đề', body: 'Hồi quy logistic là thuật toán cơ bản trong Machine Learning, dùng cho phân loại email spam, nhận dạng chữ viết tay, dự đoán hành vi người dùng. Khi làm việc với dữ liệu lớn, thuật toán gặp vấn đề: tốc độ hội tụ chậm, dễ overfitting, tốn tài nguyên. Đề tài tập trung vào Gradient Descent, regularization, điều chỉnh learning rate để cải thiện hiệu năng.' },
+      {
+        title: 'Bảng đánh giá độ tin cậy 11 nguồn tài liệu',
+        table: {
+          headers: ['STT', 'Tài liệu', 'A', 'P', 'M', 'C', 'U'],
+          rows: [
+            ['1', 'Implicit Bias of GD (2017)', 'Cao', 'Cao', 'Cao', 'Cao', 'TB'],
+            ['2', 'GD Nonseparable Data (2019)', 'Cao', 'Rất cao', 'Cao', 'Cao', 'TB'],
+            ['3', 'Avoiding Communication (2020)', 'Cao', 'Cao', 'Cao', 'TB', 'TB'],
+            ['4', 'SGD Framework (2024)', 'TB', 'TB', 'Cao', 'TB', 'Cao'],
+            ['5', 'Comparing Regularized LR (2024)', 'Cao', 'Cao', 'Cao', 'Cao', 'Cao'],
+            ['6', 'PRML — Bishop', 'Rất cao', 'Rất cao', 'Cao', 'Rất cao', 'TB'],
+            ['7', 'Hands-On ML — Géron', 'Cao', 'Cao', 'TB', 'Cao', 'Cao'],
+            ['8', 'Scikit-learn Docs', 'Cao', 'Rất cao', 'Cao', 'TB', 'Cao'],
+            ['9', 'TensorFlow Docs', 'Cao', 'Rất cao', 'Cao', 'TB', 'Cao'],
+            ['10', 'Kaggle', 'TB', 'TB', 'TB', 'Thấp', 'Cao'],
+            ['11', 'Towards Data Science', 'TB', 'TB', 'TB', 'Thấp', 'Cao']
+          ]
+        }
+      },
+      { title: 'Kết luận', body: 'Sách chuyên khảo (Bishop, Géron) cung cấp nền tảng toán học vững chắc. Bài báo gần đây (arXiv, PubMed) cung cấp kỹ thuật tối ưu hiện đại như SGD, regularization. Nguồn mở (scikit-learn, Kaggle) phù hợp thực hành nhưng độ tin cậy học thuật thấp hơn. Cần kết hợp cả ba nhóm để vừa hiểu lý thuyết vừa ứng dụng thực tế.' }
+    ],
+    wordFile: 'baitap2_muc24.docx'
+  },
+  {
+    num: '// BÀI 03 · Mục 3.4',
+    title: 'Viết Prompt hiệu quả cho các tác vụ học tập',
+    tag: 'Bài tập 2 mục 3.4',
+    desc: 'So sánh Prompt cơ bản → cải tiến → nâng cao trên 3 tác vụ học tập: tóm tắt tài liệu học thuật, giải thích khái niệm phức tạp "Alignment Problem", và tạo bộ câu hỏi ôn tập theo thang Bloom.',
+    steps: [
+      'Tác vụ 1: Tóm tắt tài liệu học thuật — 3 phiên bản Prompt từ đơn giản đến chuyên sâu',
+      'Tác vụ 2: Giải thích "Alignment Problem" — yêu cầu AI đóng vai giáo sư AI, dùng ẩn dụ đời sống',
+      'Tác vụ 3: Tạo bộ câu hỏi trắc nghiệm theo thang nhận thức Bloom (Nhớ → Hiểu → Vận dụng)',
+      'Lập bảng so sánh kết quả đầu ra của 3 phiên bản Prompt',
+      'Rút ra 4 nguyên tắc xây dựng Prompt hiệu quả: Context, Role, Constraints, Audience'
+    ],
+    details: [
+      { title: 'Nguyên tắc 1: Context — Cung cấp bối cảnh rõ ràng', body: 'Thay vì yêu cầu chung chung, mô tả thêm mục đích hoặc hoàn cảnh sử dụng. Giúp AI hiểu rõ nội dung cần tạo ra và tránh câu trả lời chung chung.' },
+      { title: 'Nguyên tắc 2: Role — Chỉ định vai trò cho AI', body: 'Yêu cầu AI đóng vai chuyên gia (giáo viên, nhà khoa học, cố vấn học tập) → câu trả lời có phong cách và cấu trúc phù hợp. Ví dụ: <em>"Đóng vai giáo sư về trí tuệ nhân tạo..."</em>' },
+      { title: 'Nguyên tắc 3: Constraints — Đặt ra ràng buộc cụ thể', body: 'Giới hạn số từ, số câu hỏi, định dạng đầu ra → kiểm soát kết quả tốt hơn. Ví dụ: <em>"Giới hạn dưới 300 chữ"</em>, <em>"4 câu trắc nghiệm, mỗi câu 4 lựa chọn A/B/C/D"</em>.' },
+      { title: 'Nguyên tắc 4: Audience — Xác định đối tượng người đọc', body: 'Nêu rõ nội dung dành cho ai (học sinh, sinh viên, chuyên gia...). AI điều chỉnh mức độ khó và cách diễn đạt phù hợp. Ví dụ: <em>"...giải thích cho một học sinh lớp 8"</em>.' },
+      { title: 'Kết quả so sánh 3 phiên bản Prompt', body: '<strong>Prompt cơ bản:</strong> Kết quả chung chung, thiếu cấu trúc, không đúng định dạng mong muốn.<br><strong>Prompt cải tiến:</strong> Có định dạng, giới hạn độ dài — dễ dùng hơn cho học tập.<br><strong>Prompt nâng cao:</strong> Cấu trúc chuyên nghiệp, đúng chuẩn học thuật, phù hợp kiểm tra kiến thức theo thang Bloom.' }
+    ],
+    wordFile: 'baitap2_muc34.docx'
+  },
+  {
+    num: '// BÀI 04 · Mục 4.4',
+    title: 'Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm',
+    tag: 'Bài tập 3 mục 4.4',
+    desc: 'Báo cáo cá nhân về kỹ năng hợp tác trực tuyến và quản lý dự án trong dự án nhóm <strong>Field Trip</strong>. Sử dụng Trello, Google Docs, Google Drive và Zalo để phối hợp nhóm hiệu quả.',
+    steps: [
+      'Thiết lập 4 công cụ: Trello (quản lý dự án), Google Docs (soạn thảo), Google Drive (lưu trữ), Zalo (giao tiếp)',
+      'Đảm nhận 3 nhiệm vụ cá nhân: quản lý thành viên, lập kế hoạch, xây dựng kịch bản',
+      'Theo dõi tiến độ 3 giai đoạn trên Trello: khởi động (6/4–12/4), triển khai (13/4–19/4), hoàn thiện (20/4–26/4)',
+      'Tổ chức hệ thống thư mục Google Drive phân cấp: Field_Trip / Cá nhân / Kế hoạch / Nội dung',
+      'Phân tích 3 thách thức và đề xuất giải pháp: kỹ thuật, tương tác nhóm, quản lý thời gian'
+    ],
+    details: [
+      { title: 'Giai đoạn 1 (6/4–12/4): Khởi động', body: 'Demo test âm thanh, xây dựng kịch bản ban đầu. Dùng Trello để tạo board dự án, phân công nhiệm vụ cho từng thành viên với deadline rõ ràng.' },
+      { title: 'Giai đoạn 2 (13/4–19/4): Triển khai', body: 'Ghép thử âm thanh vào một số video ngắn. Dùng Google Docs để cùng chỉnh sửa kịch bản theo thời gian thực, theo dõi lịch sử phiên bản.' },
+      { title: 'Giai đoạn 3 (20/4–26/4): Hoàn thiện', body: 'Học kịch bản, hoàn thành sản phẩm và chỉnh sửa video. Dùng Zalo mention (@) để phân công trách nhiệm rõ ràng, tránh bỏ lỡ thông báo quan trọng.' },
+      { title: 'Thách thức & Giải pháp', body: '<strong>Kỹ thuật:</strong> Lỗi ghi đè khi nhiều người cùng chỉnh sửa Google Docs → Dùng Version Control + Edit History để khôi phục.<br><br><strong>Tương tác nhóm:</strong> Chậm phản hồi trên Zalo → Triệt để dùng mention (@) + xác nhận bằng emoji sau khi tiếp nhận.<br><br><strong>Quản lý thời gian:</strong> Sai số planning fallacy → Luôn cộng thêm 15–20% thời gian dự phòng vào kế hoạch tổng thể.' }
+    ],
+    wordFile: 'baitap3_muc44.docx'
+  },
+  {
+    num: '// BÀI 05 · Mục 5.4',
+    title: 'Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung',
+    tag: 'Bài tập 2 mục 5.4',
+    desc: 'Tạo bài viết blog hoàn chỉnh <strong>"5 Cách AI Đang Thay Đổi Việc Học Của Sinh Viên"</strong> với sự hỗ trợ của 3 công cụ AI: Claude (văn bản), Bing Image Creator (hình ảnh), Canva AI (thiết kế). Tỷ lệ đóng góp cá nhân ~62%.',
+    steps: [
+      'Claude: lên 3 dàn bài, viết nháp từng mục, tạo 10 tiêu đề — tổng 4 lượt prompt',
+      'Bing Image Creator (DALL-E 3): tạo ~10 ảnh, chọn 3 ảnh thumbnail + minh họa cho bài blog',
+      'Canva AI Magic Design: thiết kế banner 1200×628px, Magic Write tạo tagline tiếng Việt',
+      'Chỉnh sửa toàn bộ: thay ví dụ nước ngoài bằng bối cảnh Việt Nam, viết lại giọng văn gần gũi',
+      'Phân tích AI làm tốt / chưa tốt và các vấn đề đạo đức khi sử dụng AI sáng tạo'
+    ],
+    details: [
+      {
+        title: 'Tỷ lệ đóng góp AI vs. Cá nhân',
+        table: {
+          headers: ['Phần nội dung', 'AI', 'Cá nhân', 'Ghi chú'],
+          rows: [
+            ['Dàn bài / Cấu trúc', '60%', '40%', 'AI đề xuất 3 dàn bài, tự chọn và chỉnh thứ tự'],
+            ['Nội dung văn bản', '25%', '75%', 'AI viết nháp, tự viết lại toàn bộ ví dụ + giọng văn'],
+            ['Hình ảnh minh họa', '75%', '25%', 'AI tạo, tự chọn lọc và quyết định dùng/không'],
+            ['Thiết kế banner', '30%', '70%', 'AI gợi ý layout, tự làm màu sắc, font, nội dung'],
+            ['Tiêu đề & tagline', '40%', '60%', 'AI gợi ý, tự chọn và viết lại theo ý'],
+            ['TỔNG ƯỚC TÍNH', '~38%', '~62%', '']
+          ]
+        }
+      },
+      { title: 'Claude — Điểm mạnh & hạn chế', body: '<strong>Mạnh:</strong> Hiểu ý định, chỉnh sửa linh hoạt, hỗ trợ tiếng Việt tốt. Tiết kiệm 1–2 tiếng ở bước lên dàn bài. Tính năng "viết lại" rất mạnh.<br><strong>Hạn chế:</strong> Đôi khi viết quá "văn bản" — trịnh trọng, không có cảm giác blog. Ví dụ toàn bối cảnh nước ngoài (Stanford, MIT), phải nhắc nhở nhiều lần.' },
+      { title: 'Vấn đề đạo đức cần lưu ý', body: '<strong>Minh bạch:</strong> Nên ghi "bài viết có sử dụng AI hỗ trợ" ở cuối bài — tương tự ghi nguồn trích dẫn.<br><strong>Hallucination:</strong> Claude đưa số liệu "73% sinh viên dùng AI" không có nguồn → Không dùng, luôn fact-check trước khi đưa vào bài.<br><strong>Quyền SHTT:</strong> Ảnh Bing Image Creator (DALL-E 3) chỉ dùng phi thương mại miễn phí — cần đọc điều khoản trước khi dùng thương mại.' }
+    ],
+    wordFile: 'baitap2_muc54.docx'
+  },
+  {
+    num: '// BÀI 06 · Mục 6.4',
+    title: 'Sử dụng AI có trách nhiệm trong học tập và nghiên cứu',
+    tag: 'Bài tập 4 mục 6.4',
+    desc: 'Nghiên cứu chính sách AI của ĐHQGHN và các trường quốc tế (MIT, NUS, ĐH Bách Khoa). Thực hiện bài luận 800 từ với sự hỗ trợ của Claude AI và ghi chép minh bạch. Xây dựng bộ 6 nguyên tắc cá nhân về sử dụng AI có trách nhiệm.',
+    steps: [
+      'Nghiên cứu và so sánh chính sách AI của ĐHQGHN, ĐH Bách Khoa, MIT (Mỹ), NUS (Singapore)',
+      'Viết bài luận 800 từ về biến đổi khí hậu & an ninh lương thực Việt Nam — sử dụng 4 prompt Claude',
+      'Ghi chép đầu ra AI, kiểm chứng số liệu qua IPCC AR6 (2023) và Bộ Nông nghiệp Việt Nam',
+      'Phân tích 3 vấn đề đạo đức: ranh giới gian lận học thuật, quyền SHTT, tác động đến kỹ năng tư duy',
+      'Xây dựng bộ 6 nguyên tắc sử dụng AI có trách nhiệm trong học thuật'
+    ],
+    details: [
+      {
+        title: 'So sánh chính sách AI các trường',
+        table: {
+          headers: ['Trường', 'Mức độ cho phép', 'Yêu cầu khai báo', 'Xử lý vi phạm'],
+          rows: [
+            ['ĐHQGHN / UET', 'Hỗ trợ, không thay thế', 'Khuyến khích', 'Cảnh báo, điểm 0'],
+            ['ĐH Bách Khoa HN', 'Hạn chế, tùy môn', 'Bắt buộc (một số môn)', 'Hủy kết quả'],
+            ['MIT (Mỹ)', 'Cho phép có điều kiện', 'Bắt buộc ghi chú', 'Theo quy chế học vụ'],
+            ['NUS (Singapore)', 'Cho phép + khuyến khích', 'Bắt buộc, có mẫu chuẩn', 'Theo mức độ vi phạm']
+          ]
+        }
+      },
+      { title: 'Bộ 6 nguyên tắc cá nhân', body: '<strong>NT 1 — Tư duy trước, hỏi AI sau:</strong> Tự suy nghĩ và phác thảo trước khi dùng AI.<br><br><strong>NT 2 — Kiểm chứng mọi thông tin:</strong> Xác minh số liệu qua ít nhất một nguồn đáng tin cậy.<br><br><strong>NT 3 — Khai báo minh bạch:</strong> Ghi chú tên công cụ AI và mục đích sử dụng trong bài nộp.<br><br><strong>NT 4 — Giữ giọng văn bản thân:</strong> Viết lại toàn bộ theo cách diễn đạt của mình, không copy-paste.<br><br><strong>NT 5 — Tôn trọng ranh giới môn học:</strong> Tuân thủ quy định của từng giảng viên về mức độ dùng AI.<br><br><strong>NT 6 — Học từ phản hồi của AI:</strong> Đặt câu hỏi tại sao để hiểu sâu hơn, không chỉ lấy kết quả.' }
+    ],
+    wordFile: 'baitap4_muc64.docx'
+  }
+];
+
+/* ── PANEL ── */
+function openPanel(i) {
+  const w = works[i];
+  document.getElementById('panelTitle').textContent = w.num.replace('// ','');
+  document.getElementById('panelLabel').textContent = w.tag;
+  document.getElementById('panelSectionTitle').textContent = w.title;
+  document.getElementById('panelDesc').innerHTML = w.desc;
+  document.getElementById('panelDownload').href = w.wordFile;
+
+  // Steps (numbered list)
+  const stepsEl = document.getElementById('panelSteps');
+  stepsEl.innerHTML = '';
+  (w.steps || []).forEach((s, j) => {
+    const div = document.createElement('div');
+    div.className = 'panel-step';
+    div.innerHTML = '<div class="step-num">' + (j+1) + '</div><div class="step-text">' + s + '</div>';
+    stepsEl.appendChild(div);
+  });
+
+  // Detail blocks
+  const detailsEl = document.getElementById('panelDetails');
+  detailsEl.innerHTML = '';
+  (w.details || []).forEach(d => {
+    const block = document.createElement('div');
+    block.className = 'panel-detail-block';
+    let inner = '<div class="detail-step-title">' + d.title + '</div>';
+    if (d.table) {
+      inner += '<table class="panel-table"><thead><tr>' + d.table.headers.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>';
+      d.table.rows.forEach(r => {
+        inner += '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>';
+      });
+      inner += '</tbody></table>';
+    } else if (d.body) {
+      inner += '<div class="detail-step-body">' + d.body + '</div>';
+    }
+    block.innerHTML = inner;
+    detailsEl.appendChild(block);
+  });
+
+  document.getElementById('panelOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePanel(e) {
+  if (e.target === document.getElementById('panelOverlay')) closePanelDirect();
+}
+function closePanelDirect() {
+  document.getElementById('panelOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ── PARTICLES ── */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function initPts() {
+  pts = Array.from({length: 80}, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    r: Math.random() * 1.5 + 0.5,
+    emerald: Math.random() > 0.5
+  }));
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.emerald ? 'rgba(0,217,160,0.5)' : 'rgba(77,166,255,0.4)';
+    ctx.fill();
+  });
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < 120) {
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[j].x, pts[j].y);
+        ctx.strokeStyle = 'rgba(0,217,160,' + (0.1 * (1 - d/120)) + ')';
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+resize(); initPts(); draw();
+window.addEventListener('resize', () => { resize(); initPts(); });
+
+/* ── COUNTER ANIMATION ── */
+function animateCount(el) {
+  const target = parseInt(el.dataset.count);
+  if (target === 0) return;
+  let cur = 0;
+  const step = Math.ceil(target / 30);
+  const t = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = cur;
+    if (cur >= target) clearInterval(t);
+  }, 40);
+}
+
+/* ── INTERSECTION OBSERVER ── */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('[data-count]').forEach(animateCount);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el => {
+  const parent = el.closest('section');
+  if (parent) {
+    const sio = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { animateCount(el); sio.disconnect(); }
+    }, { threshold: 0.2 });
+    sio.observe(parent);
+  }
+});
+</script>
+</body>
+</html>
